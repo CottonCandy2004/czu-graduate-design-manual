@@ -1,0 +1,456 @@
+\documentclass[12pt]{graduate-design-manual}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{listings}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{tocloft}
+\usepackage{natbib}
+\usepackage{fancyhdr}
+\captionsetup{font={small}}
+\tikzset{every picture/.style={font=\fontsize{10.5pt}{12pt}\selectfont}} % 所有TikZ图中文字都是五号
+
+%% 设置正文默认字体：中文使用 \songti，英文使用 \Times；字号14pt，基线间距20pt
+\renewcommand{\normalsize}{\songti\Times\fontsize{14pt}{20pt}\selectfont}
+
+% \makeatletter
+% \@addtoreset{figure}{section}
+% \@addtoreset{table}{section}
+% \renewcommand\thefigure{\arabic{section}-\arabic{figure}}
+% \renewcommand\thetable{\arabic{section}-\arabic{table}}
+\classid{SJ005-1}
+\title{其他都还好，就是含有英文计算宽度有点问题}
+\academy{计算机信息工程学院}
+\field{软件工程}
+\class{23软件一}
+\id{23030320}
+\author{沈 仙}
+\Instructor{奚 吉}
+\InstructorTitle{副教授}
+\ReviewingTeacher{秦福高}
+\ReviewingTeacherTitle{副教授}
+\thedate{2024}{05}
+
+
+\begin{document}
+\makecover
+% 中文摘要部分
+\begin{cnabstract}{とあるシステムの設計と実装}
+    摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容。
+    \par
+    摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容，摘要正文示例内容.
+    
+    \vspace{1em} % 摘要与关键词之间的间距
+    
+    {\songti\bfseries\fontsize{12pt}{12pt}\selectfont 关键词:} 小四号宋体关键词1；关键词2；关键词3；关键词4
+\end{cnabstract}
+	
+% 英文摘要部分
+\begin{englishabstract}{A certain system design and implementation}
+
+    % 英文摘要正文内容（请确保内容不少于1200印刷字符，每行约74个字符）
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor. Cras vestibulum bibendum augue. Praesent egestas leo in pede. Praesent blandit odio eu enim. Pellentesque sed dui ut augue blandit sodales. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aliquam nibh. Mauris ac mauris sed pede pellentesque fermentum. Maecenas adipiscing ante non diam sodales hendrerit.
+    
+    % (请添加或重复以上内容以达到1200印刷字符要求)
+    
+	
+	\vspace{1em} % 摘要与关键词之间的间距
+    {\fontspec{Times New Roman}\bfseries\fontsize{12pt}{15pt}\selectfont Keywords:}
+    {\fontspec{Times New Roman}\fontsize{12pt}{15pt}\selectfont keyword1; keyword2; keyword3; keyword4}
+\end{englishabstract}
+
+\contents
+\begin{preamble}
+前言内容可包括研究工作在国民经济中的实用价值和理论意义；国内外已有文献综述；理论依据和试验设备条件等。
+\end{preamble}
+
+\section{引言与模板概览}
+
+强调使用 \LaTeX{} 撰写毕业论文的好处
+\subsection{欢迎使用本模板}
+简要介绍本模板的设计目标和优势，例如：规范性、易用性、美观性等。
+\subsection{如何开始}
+指导学生安装必要的
+\begin{itemize}
+    \item \LaTeX{} 发行版，例如：TeX Live、MiKTeX 等
+    \item 编辑器，例如：Overleaf、TeXstudio、VS Code with \LaTeX{} Workshop 等
+\end{itemize}
+\begin{enumerate}
+    \item 第一步
+    \item 第二步
+    \item 第三步
+\end{enumerate}
+以及如何编译主文件 \texttt{.tex}，生成最终的 PDF 文档。\par
+不要忘了介绍常见编译错误的排查方法！
+
+\subsection{信息填写}
+介绍模板中预设的标题、作者、学号、导师等信息的填写位置和方式，如何填写中英文摘要和关键词。
+
+\section{基础语法}
+章节要换页 done.\par
+本章节会介绍一些\LaTeX{}的基础语法
+\subsection{章节编号}
+\subsubsection{章节的编号}
+使用section来编号章节，使用subsection来编号后面的章节，每小一个章节多一个sub。比如：
+\begin{verbatim}
+\section*{这个就是一级标题，你已经在上面见过了}
+\subsection*{这是二级标题，你也在上方见过了}
+\subsubsection*{这是三级标题}
+\end{verbatim}
+你可以使用\texttt{par}指令来新开一个自然段。\par
+就像这样。
+
+也可以使用一个空行分隔两个自然段。
+
+一般来说，\LaTeX{}会自动编号所有的段落、图注、表注、公式注解，如果不希望编号，可在相应的命令后面加*，即可跳过该段标注。
+
+跳过标注的一般不会在目录中收录。
+
+\subsection{字体的使用}
+本模板预定义了一些字体，使用heiti指令能将字体变为\heiti{黑体} \songti，Times指令会将字体变为\Times{Times New Roman}\songti，这在英文中很有用，默认正文是宋体，当然你也可以通过songti手动指定字体为\songti{宋体}。\par
+使用textbf来\textbf{\heiti{加粗}}字体。
+
+\subsection{文本样式}
+强调、加粗、草等\par
+着重号、下划线、上下标、ruby等
+
+\subsection{文献的引用}
+您可以使用\texttt{cite}命令来引用文献\cite{一种在低质量图像上提高字符识别率的深度学习框架}
+
+\section{多媒体}
+\subsection{插入图片}
+\subsubsection{单张}
+使用figure+includegraphics来插入图片，caption为图注，label为交叉引用的标签。在begin{figure}后面加上[h]表明在当前位置插入图片，否则\LaTeX{}会自行选择合适的位置插入。可用的参数还有：t:顶部；b:底部；p:浮动页。您可以在includegraphgics后面使用width=来指定图片宽占比。
+\begin{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/Kochiya_Sanae.jpg}
+    \caption{早苗摸鱼}
+    \label{fig:Kochiya_Sanae}
+\end{figure}
+
+\subsubsection{多张}
+如果你需要插入并排的两张图片，可以使用subfigure或minipage分栏进行插入。
+\begin{itemize}
+\item subfigure\par
+    \begin{figure}[H]
+        \centering
+        % 子图1
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figures/KiraraJump_Bocchci.jpg} % 替换为你的图片路径
+            \caption{ぼっち・ざ・ろっく！}
+            \label{fig:KiraraJump_Bocchci}
+        \end{subfigure}
+        \hfill
+        % 子图2
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figures/KiraraJump_Koias.jpg} % 替换为你的图片路径
+            \caption{恋する小惑星}
+            \label{fig:KiraraJump_Koias}
+        \end{subfigure}
+        \caption{芳文跳}
+        \label{fig:main}
+    \end{figure}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/Kochiya_Sanae.jpg}
+    \caption{早苗摸鱼}
+    \label{fig:Kochiya_Sanae}
+\end{figure}
+
+\subsubsection{多张}
+如果你需要插入并排的两张图片，可以使用subfigure或minipage分栏进行插入。
+\begin{itemize}
+\item subfigure\par
+    \begin{figure}[H]
+        \centering
+        % 子图1
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figures/KiraraJump_Bocchci.jpg} % 替换为你的图片路径
+            \caption{ぼっち・ざ・ろっく！}
+            \label{fig:KiraraJump_Bocchci}
+        \end{subfigure}
+        \hfill
+        % 子图2
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figures/KiraraJump_Koias.jpg} % 替换为你的图片路径
+            \caption{恋する小惑星}
+            \label{fig:KiraraJump_Koias}
+        \end{subfigure}
+        \caption{芳文跳}
+        \label{fig:main}
+    \end{figure}
+
+\item minipage\par
+见下方进阶教程的分栏章节\ref{fig:KiraraJump_minipage}。
+\end{itemize}
+
+
+\subsection{插入表格}
+表格应该用三线表格式，表中字号也用五号。
+具体的格式如下：
+\begin{lstlisting}
+\begin{table}[H]
+    \centering
+    \caption{印刷字号与点数的对应关系}
+    \label{tab:fontsize}
+    \begin{tabular}{ccccc} %每列的对齐方式
+        \toprule
+        印刷字号 & 中国点数 & Word 点数 & 日本点数 & 毫米数 \\ %标题，以&隔开，\\结尾
+        \midrule
+        八号 & 4.5 & 5 & 4 & 1.581  \\ %表格正文，以&隔开，\\结尾
+        \bottomrule
+    \end{tabular}
+\end{table}
+\end{lstlisting}
+\begin{table}[H]
+    \centering
+    \caption{印刷字号与点数的对应关系}
+    \label{tab:fontsize}
+    \begin{tabular}{ccccc}
+        \toprule
+        印刷字号 & 中国点数 & Word 点数 & 日本点数 & 毫米数 \\
+        \midrule
+        八号     & 4.5       & 5         & 4         & 1.581    \\
+        七号     & 5.25      & 5.5       & 5.25      & 1.845    \\
+        小六     & 6.875     & 6.5       & --        & 2.29     \\
+        六号     & 8/7.875   & 7.5       & 8         & 2.65     \\
+        小五     & 9         & 9         & --        & 3.18     \\
+        五号     & 10.5      & 10.5      & 10.5      & 3.70     \\
+        小四     & 12        & 12        & --        & 4.23     \\
+        四号     & 14/13.75  & 14        & 13.75     & 4.94     \\
+        小三     & 15        & 15        & --        & 5.29     \\
+        三号     & 16/15.75  & 16        & 16        & 5.64     \\
+        小二     & 18        & 18        & --        & 6.35     \\
+        二号     & 21        & 22        & 21        & 7.76     \\
+        小一     & 24        & 24        & --        & 8.47     \\
+        一号     & 27.5/28   & 26        & 27.5      & 9.17     \\
+        小初     & 36        & 36        & --        & 12.70    \\
+        初号     & 42        & 42        & 45        & 14.82    \\
+        特号     & 54        & --        & --        & 18.979   \\
+        大特号   & 63        & --        & --        & 22.142   \\
+        特大号   & 72        & --        & --        & 25.305   \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{超链接}
+\label{超链接}
+使用href命令来插入超链接
+命令格式为：
+
+\begin{verbatim}
+\href{https://www.czu.cn/}{常州工学院}
+\end{verbatim}
+\href{https://www.czu.cn/}{常州工学院}
+
+如果需要直接显示网址，可使用URL命令
+\begin{verbatim}
+\url{https://www.czu.cn/}
+\end{verbatim}
+\url{https://www.czu.cn/}
+
+
+
+\section{进阶教程}
+\subsection{分栏}
+您可以使用minipage来在\LaTeX{}内分栏，这对于一些比较长但是不宽的文本很好用。
+\noindent % 取消段落首行缩进
+\begin{center}
+    水调歌头·游泳
+    
+    毛泽东
+    
+    \begin{minipage}[t]{0.48\textwidth} % 设置第一列宽度为45%
+        才饮长沙水, 又食武昌鱼。
+        
+        万里长江横渡，极目楚天舒。
+        
+        不管风吹浪打，胜似闲庭信步，今日得宽余。
+        
+        子在川上曰：逝者如斯夫！
+    \end{minipage}
+    \hfill % 添加水平间隔
+    \begin{minipage}[t]{0.48\textwidth} % 设置第二列宽度为45%
+        风樯动，龟蛇静，起宏图。
+        
+        一桥飞架南北，天堑变通途。
+        
+        更立西江石壁，截断巫山云雨，高峡出平湖。
+        
+        神女应无恙，当惊世界殊。
+    \end{minipage}
+\end{center}
+
+当然，你也可以将其用于绘制子图。
+
+\noindent % 取消段落首行缩进
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.45\textwidth} % 设置第一列宽度为45%
+        \centering
+        \includegraphics[width=\textwidth]{figures/KiraraJump_Bocchci.jpg} % 替换为你的图片路径
+        \caption{ぼっち・ざ・ろっく！}
+        \label{fig:KiraraJump_Bocchci_minipage}
+    \end{minipage}
+    \hfill % 添加水平间隔
+    \begin{minipage}[t]{0.45\textwidth} % 设置第二列宽度为45%
+        \centering
+        \includegraphics[width=\textwidth]{figures/KiraraJump_Koias.jpg} % 替换为你的图片路径
+        \caption{恋する小惑星}
+        \label{fig:KiraraJump_Koias_minipage}
+    \end{minipage}
+    \caption{芳文跳}
+    \label{fig:KiraraJump_minipage}
+\end{figure}
+
+\subsection{公式环境}
+
+在 \LaTeX{} 中，排版数学公式通常使用以下几种方式。
+
+\subsubsection{行内公式}
+
+行内公式（inline math）插入在正文之中，用美元符号包围，例如：
+
+\begin{verbatim}
+爱因斯坦的质能方程是 $E=mc^2$。
+\end{verbatim}
+
+效果如下：
+
+爱因斯坦的质能方程是 $E=mc^2$。
+
+\subsubsection{单行公式}
+
+使用双美元符号或 \texttt{equation} 环境，可将公式单独置于一行并自动编号，这叫做单行公式（display math）：
+
+\begin{verbatim}
+\begin{equation}
+a^2 + b^2 = c^2
+\end{equation}
+\end{verbatim}
+
+效果如下：
+
+\begin{equation}
+a^2 + b^2 = c^2
+\end{equation}
+
+\subsubsection{多行公式}
+
+使用 \texttt{align} 环境可对齐多个公式（需加载 \texttt{amsmath} 宏包）：
+
+\begin{verbatim}
+\begin{align}
+x + y &= 10 \\
+x - y &= 4
+\end{align}
+\end{verbatim}
+
+效果如下：
+
+\begin{align}
+x + y &= 10 \\
+x - y &= 4
+\end{align}
+
+\subsubsection{无编号公式}
+
+若不希望编号，可以使用带 \texttt{*} 的环境版本：
+
+\begin{verbatim}
+\begin{equation*}
+f(x) = \int_{-\infty}^{\infty} e^{-x^2} \, dx
+\end{equation*}
+\end{verbatim}
+
+效果如下：
+
+\begin{equation*}
+f(x) = \int_{-\infty}^{\infty} e^{-x^2} \, dx
+\end{equation*}
+
+
+\subsection{代码和伪代码}
+\begin{lstlisting}[language=HTML]
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生信息管理系统</title>
+</head>
+<body>
+    <h1>学生信息管理系统</h1>
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>学号</th>
+                <th>姓名</th>
+                <th>性别</th>
+                <th>成绩</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>24210001</td>
+                <td>雨涵</td>
+                <td>女</td>
+                <td>88</td>
+            </tr>
+            <tr>
+                <td>24210002</td>
+                <td>子轩</td>
+                <td>男</td>
+                <td>92</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
+\end{lstlisting}
+
+\begin{algorithmic}[1]
+\Function{InsertNode}{head, value}
+    \State \texttt{newNode} $\gets$ CreateNode(value)
+    \If{\texttt{head} = NULL}
+        \State \Return \texttt{newNode} \Comment{新节点为链表头}
+    \EndIf
+    \State \texttt{current} $\gets$ \texttt{head}
+    \While{\texttt{current.next} $\neq$ NULL}
+        \State \texttt{current} $\gets$ \texttt{current.next}
+    \EndWhile
+    \State \texttt{current.next} $\gets$ \texttt{newNode}
+    \Return \texttt{head}
+\EndFunction
+\end{algorithmic}
+
+\subsection{Ti\emph{k}Z 绘图}
+用Ti\emph{k}Z绘图可以控制图中文字的字号，使整个文档浑然天成。
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[node distance=1cm]
+        % 层名
+        \node (app) [draw, text width=6cm, align=center] {应用层};
+        \node (trans) [below of=app, draw, text width=6cm, align=center] {传输层};
+        \node (net) [below of=trans, draw, text width=6cm, align=center] {网络层};
+        \node (link) [below of=net, draw, text width=6cm, align=center] {链路层};
+        % 示例协议名
+        \node [right=1cm of app, align=left] {HTTP, FTP, SMTP, ...};
+        \node [right=1cm of trans, align=left] {TCP, UDP, ...};
+        \node [right=1cm of net, align=left] {IP, ICMP, ...};
+        \node [right=1cm of link, align=left] {Ethernet, Wi-Fi, ...};
+    \end{tikzpicture}
+    \caption{TCP/IP协议栈的四层结构}
+    \label{fig:tcpip}
+\end{figure}
+
+
+\bibliography{report.bib}
+\end{document}

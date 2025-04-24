@@ -1,0 +1,332 @@
+\documentclass[12pt]{graduate-design-manual}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{listings}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{tocloft}
+\usepackage{natbib}
+\usepackage{fancyhdr}
+\captionsetup{font={small}}
+\tikzset{every picture/.style={font=\fontsize{10.5pt}{12pt}\selectfont}} % 所有TikZ图中文字都是五号
+
+% \makeatletter
+% \@addtoreset{figure}{section}
+% \@addtoreset{table}{section}
+% \renewcommand\thefigure{\arabic{section}-\arabic{figure}}
+% \renewcommand\thetable{\arabic{section}-\arabic{table}}
+\classid{SJ005-1}
+\title{基于RAG的课程知识库的设计与实现}
+\academy{计算机信息工程学院}
+\field{软件工程}
+\class{21软件零}
+\id{21030250}
+\author{二佰伍}
+\Instructor{东方朔}
+\InstructorTitle{讲\phantom{小}师}
+\ReviewingTeacher{左丘明}
+\ReviewingTeacherTitle{高级工程师}
+\thedate{2024}{5}
+
+\begin{document}
+\makecover
+% 中文摘要部分
+\begin{cnabstract}{基于RAG的课程知识库的设计与实现}
+
+    本文基于RAG（检索增强生成）技术，设计并实现了一个课程知识库系统。该系统通过检索外部知识库来增强生成过程，从而提高了课程相关内容的回答准确性与丰富度。文章首先介绍了RAG的基本原理，随后描述了系统的架构设计与实现过程。实验结果表明，基于RAG的知识库能够有效提升教学效果和学习体验。
+    \vspace{1em} % 摘要与关键词之间的间距
+    
+    {\songti\bfseries\fontsize{12pt}{12pt}\selectfont 关键词:} RAG；课程知识库；人工智能；教学系统；知识检索
+    
+\end{cnabstract}
+	
+% 英文摘要部分
+\begin{englishabstract}{Design and Implementation of a Course Knowledge Base Based on RAG}
+
+    This paper designs and implements a course knowledge base system based on the Retrieval-Augmented Generation (RAG) technology. The system enhances the generation process by retrieving external knowledge, thereby improving the accuracy and richness of responses related to course content. This paper first introduces the basic principles of RAG, followed by the system's architectural design and implementation process. Experimental results demonstrate that the RAG-based knowledge base can effectively enhance teaching effectiveness and learning experience.
+	
+	\vspace{1em} % 摘要与关键词之间的间距
+    {\fontspec{Times New Roman}\bfseries\fontsize{12pt}{15pt}\selectfont Keywords:}
+    {\fontspec{Times New Roman}\fontsize{12pt}{15pt}\selectfont RAG; Course Knowledge Base; AI; Teaching System; Knowledge Retrieval}
+\end{englishabstract}
+
+% \tableofcontents
+\contents
+\begin{preamble}
+
+随着人工智能技术的发展，教育领域的应用不断扩展，尤其是在课程知识管理方面。传统的教学模式和知识库的局限性使得教师和学生在获取和使用知识时遇到困难。基于检索增强生成（RAG）的课程知识库系统通过结合信息检索和生成模型，有效提升了课程内容的获取效率和质量。本论文旨在设计并实现一个基于RAG技术的课程知识库系统，提升教学内容的智能化与互动性。
+
+\end{preamble}
+
+
+\section{绪论}
+\subsection{研究背景}
+传统的课程知识库系统主要通过静态数据存储与索引来管理课程内容，缺乏灵活性和实时性。随着知识库规模的不断扩大，如何高效获取和利用信息成为一个重要问题。RAG技术通过将外部知识检索与生成式模型结合，为课程内容的自动生成提供了新的思路。
+
+\subsection{研究意义}
+基于RAG的课程知识库能够根据用户的需求动态生成教学内容，减少人工操作，提高学习效率。本研究通过设计并实现基于RAG的系统，旨在为教育技术领域提供一种新的解决方案，推动智能教育的发展。
+
+\section{系统关键技术}
+\subsection{RAG技术}
+RAG（Retrieval-Augmented Generation）是将信息检索与生成模型相结合的一种新兴技术。其核心思想是在生成过程中通过检索外部知识库，获取与当前任务相关的信息，进一步增强生成模型的表现力和准确度。RAG技术在自然语言处理（NLP）领域，尤其是在问答系统和对话生成方面展现出了巨大的潜力。
+
+\subsection{自然语言处理}
+自然语言处理（NLP）技术作为RAG系统的基础，负责对输入文本进行语义分析和处理。NLP技术的发展使得计算机能够理解和生成自然语言，从而实现与用户的高效交互（图\ref{fig:Kochiya_Sanae}）。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/Kochiya_Sanae.jpg}
+    \caption{早苗摸鱼}
+    \label{fig:Kochiya_Sanae}
+\end{figure}
+
+\section{算法研究}
+
+本章节介绍基于RAG的课程知识库的算法，包括知识检索模型和生成模型。首先，考虑到RAG模型的基本原理，我们的目标是最大化生成模型的准确性和相关性。
+
+\subsection{知识检索模型}
+RAG模型依赖于有效的知识检索模型来找到与用户查询最相关的文本片段。检索的效果通常通过以下的\textbf{BM25}算法进行评估，其评分公式为：
+
+\begin{equation}
+\text{score}(q, d) = \sum_{i=1}^{n} \text{IDF}(t_i) \times \frac{f(t_i, d) \cdot (k_1 + 1)}{f(t_i, d) + k_1 \cdot \left( 1 - b + b \cdot \cfrac{|d|}{\text{avg}|d|} \right)}
+\end{equation}
+
+其中，$t_i$ 是文档 $d$ 中的第 $i$ 个词项，$f(t_i, d)$ 是词项 $t_i$ 在文档中的频率，$|d|$ 是文档的长度，$\text{avg}|d|$ 是所有文档的平均长度，$k_1$ 和 $b$ 是预设的超参数。该公式用于计算查询 $q$ 与文档 $d$ 的相关性得分。
+
+\subsection{生成模型}
+在生成模型部分，采用BART模型进行文本生成。BART模型通过最大化生成文本与真实文本之间的似然概率来优化其性能。生成模型的目标是最小化损失函数：
+
+\begin{equation}
+\mathcal{L}(\theta) = - \sum_{t=1}^{T} \log p_\theta(y_t | x, y_{1:t-1})
+\end{equation}
+
+其中，$x$ 是输入文本，$y_t$ 是生成的第 $t$ 个词，$p_\theta(y_t | x, y_{1:t-1})$ 是给定上下文（$x$ 和前面生成的词 $y_{1:t-1}$）后生成当前词 $y_t$ 的概率，$\theta$ 是模型的参数。该损失函数通过最大化生成文本与真实文本之间的对数似然来训练模型。
+
+以下是生成模型的伪代码：
+
+\begin{algorithmic}[1]
+\Function{GenerateText}{inputText}
+    \State \texttt{tokenizedInput} $\gets$ Tokenize(inputText)
+    \State \texttt{generatedText} $\gets$ GenerateTextFromModel(\texttt{tokenizedInput})
+    \State \Return \texttt{generatedText}
+\EndFunction
+\end{algorithmic}
+
+\subsection{RAG框架的优化目标}
+RAG框架的优化目标是联合优化检索模型和生成模型，使得生成内容不仅具有语言流畅性，还能够准确地反映检索到的相关知识。目标函数可以表示为：
+
+\begin{equation}
+\mathcal{L}_{RAG} = \mathcal{L}_{gen} + \lambda \mathcal{L}_{retrieval}
+\end{equation}
+
+其中，$\mathcal{L}_{gen}$ 是生成模型的损失，$\mathcal{L}_{retrieval}$ 是检索模型的损失，$\lambda$ 是一个超参数，用来平衡生成和检索之间的权重。该目标函数旨在通过优化检索与生成两个部分，提升整体系统的性能。
+
+\section{系统分析}
+\subsection{需求分析}
+系统的主要需求包括：
+\begin{itemize}
+    \item 高效的课程知识检索功能；
+    \item 支持自然语言的课程内容生成；
+    \item 动态响应学生和教师的查询需求；
+    \item 提供易于使用的用户界面。
+\end{itemize}
+
+\subsection{功能分析}
+系统的功能包括课程知识的检索、生成、存储、更新、展示等，用户可以通过查询接口获取实时的课程内容，系统会根据用户输入的内容生成相关的教学资源。
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[
+        node distance=3cm,
+        every node/.style={draw, fill=blue!20, text centered, font=\small},
+        ]
+        \node (system) {基于RAG的课程知识库};
+        \node (store) [below of=system] {数据存储};
+        \node (generate) [left of=store] {知识生成};
+        \node (search) [left of=generate] {知识检索};
+        \node (update) [right of=store] {数据更新};
+        \node (display) [right of=update] {用户展示};
+        
+        \draw[->] (system.south) -- ++(0,-1cm) -| (search.north);
+        \draw[->] (system.south) -- ++(0,-1cm) -| (generate.north);
+        \draw[->] (system.south) -- (store.north);
+        \draw[->] (system.south) -- ++(0,-1cm) -| (update.north);
+        \draw[->] (system.south) -- ++(0,-1cm) -| (display.north);
+    \end{tikzpicture}
+    \caption{系统功能框图}
+    \label{fig:function_block_diagram}
+\end{figure}
+
+如图\ref{fig:function_block_diagram}所示，系统的功能框图展示了从查询接口到最终展示内容的完整流程。
+
+\section{系统设计}
+\subsection{系统架构设计}
+系统采用分层架构设计，主要分为数据层、服务层和展示层。数据层负责管理课程内容和外部知识库的交互，服务层通过API提供检索与生成服务，展示层则提供用户接口。
+
+\subsection{数据库设计}
+数据库设计采用关系型数据库MySQL，课程数据和外部知识数据分别存储在不同的表中，支持高效的数据查询和更新。
+
+\begin{table}[h]
+    \centering
+    \caption{课程表}
+    \label{tab:tab1}
+    \begin{tabular}{ccc}
+        \toprule
+        \textbf{字段} & \textbf{数据类型} & \textbf{说明} \\
+        \midrule
+        课程ID & Integer & 主键，唯一标识课程 \\
+        课程名称 & Text & 存储课程名称 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{知识点表}
+    \label{tab:tab2}
+    \begin{tabular}{ccc}
+        \toprule
+        \textbf{字段} & \textbf{数据类型} & \textbf{说明} \\
+        \midrule
+        知识点ID & Integer & 主键，唯一标识知识点 \\
+        知识点名称 & Text & 存储知识点的详细内容 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\section{系统实现}
+\subsection{系统开发环境}
+本系统采用Python语言进行开发，使用了Flask框架构建API接口，结合MySQL数据库进行数据存储和管理。
+
+\subsection{核心模块实现}
+
+\subsubsection{知识检索模块}
+知识检索模块是基于RAG技术的核心组成部分，负责根据用户的查询从课程知识库中检索出最相关的内容。在实现中，我们使用了BM25算法进行文本检索，并结合TF-IDF进行初步筛选，以提高检索结果的相关性。通过调用Flask框架提供的API，系统能够实时响应用户查询并返回最相关的文档或课程内容。
+
+首先，输入的查询文本会经过预处理，包括去除停用词、分词等步骤。然后，经过TF-IDF和BM25算法的双重筛选，系统会从数据库中选择最匹配的文档片段。检索结果会根据相关度评分进行排序，确保用户得到最符合需求的内容。
+
+\subsubsection{知识生成模块}
+知识生成模块的核心功能是根据用户查询的上下文生成适当的课程内容。在本系统中，我们采用了BART模型作为生成模型，它基于Transformer架构，并结合了自编码器和自回归生成的优点。生成的内容不仅具有流畅的语言结构，还能根据检索到的相关信息进行增强。
+
+该模块的实现通过调用预训练的BART模型进行文本生成。用户的查询会与相关的知识点一起输入到生成模型中，模型根据输入内容生成详细的教学解释或相关课程内容。为了确保生成内容的准确性和相关性，我们在生成过程中结合了检索到的信息，采用了RAG框架中的检索增强生成策略。核心代码如下：
+
+\begin{lstlisting}[language=Python]
+from transformers import BartForConditionalGeneration, BartTokenizer
+
+# 初始化BART模型和tokenizer
+model = BartForConditionalGeneration.from_pretrained('facebook/bart-large')
+tokenizer = BartTokenizer.from_pretrained('facebook/bart-large')
+
+def generate_text(input_text):
+    inputs = tokenizer(input_text, return_tensors='pt')
+    summary_ids = model.generate(inputs['input_ids'], max_length=150, num_beams=5, early_stopping=True)
+    output_text = tokenizer.decode(summary_ids[0], skip_special_tokens=True)
+    return output_text
+\end{lstlisting}
+
+\subsubsection{API接口设计}
+为了实现系统的模块化设计，我们使用Flask框架开发了RESTful API接口。该接口主要用于连接前端展示层与后端处理层，用户通过网页前端提交查询请求，后端系统处理请求并返回生成的结果。
+
+API接口设计遵循REST架构风格，使用JSON格式进行数据传输。接口的主要功能包括知识查询、内容生成以及用户历史查询记录的存储。通过这些接口，系统能够与前端进行高效的交互，确保用户体验的流畅性和响应速度。
+
+\paragraph{GET /api/v1/search}
+该接口用于查询课程知识库，返回与用户查询最相关的课程内容。用户提交查询字符串，系统会返回与查询相关的文档片段。该接口主要使用BM25算法进行检索。
+
+\textbf{请求示例}：
+\begin{verbatim}
+GET /api/v1/search?q=机器学习
+\end{verbatim}
+
+\textbf{响应示例}：
+\begin{verbatim}
+{
+  "status": "success",
+  "results": [
+    {
+      "title": "机器学习基础",
+      "content": "机器学习是人工智能的一个重要分支..."
+    },
+    {
+      "title": "机器学习算法",
+      "content": "机器学习算法包括监督学习和非监督学习..."
+    }
+  ]
+}
+\end{verbatim}
+
+\paragraph{POST /api/v1/generate}
+该接口用于根据用户输入的查询生成课程内容。用户可以提交一个查询，系统会基于生成模型（如BART）自动生成相关的教学内容。
+
+\textbf{请求示例}：
+\begin{verbatim}
+POST /api/v1/generate
+{
+  "query": "什么是深度学习?"
+}
+\end{verbatim}
+
+\textbf{响应示例}：
+\begin{verbatim}
+{
+  "status": "success",
+  "generated_content": "深度学习是一种通过多层神经网络..."
+}
+\end{verbatim}
+
+\paragraph{POST /api/v1/query\_history}
+该接口用于保存用户查询历史，帮助系统分析用户的学习偏好，并为后续的个性化推荐提供数据支持。
+
+\textbf{请求示例}：
+\begin{verbatim}
+POST /api/v1/query_history
+{
+  "user_id": "12345",
+  "query": "机器学习基础"
+}
+\end{verbatim}
+
+\textbf{响应示例}：
+\begin{verbatim}
+{
+  "status": "success",
+  "message": "查询历史已成功保存"
+}
+\end{verbatim}
+
+\paragraph{GET /api/v1/retrieve}
+该接口用于从外部知识库中检索相关信息，增强生成的内容的准确性。系统会根据用户查询，检索相关的知识库条目，并返回最相关的信息。
+
+\textbf{请求示例}：
+\begin{verbatim}
+GET /api/v1/retrieve?q=神经网络
+\end{verbatim}
+
+\textbf{响应示例}：
+\begin{verbatim}
+{
+  "status": "success",
+  "retrieved_info": [
+    {
+      "title": "神经网络的工作原理",
+      "content": "神经网络是一种模仿人脑结构的算法..."
+    }
+  ]
+}
+\end{verbatim}
+
+
+\section{系统测试}
+\subsection{测试目的}
+系统测试旨在验证RAG技术在课程知识库中的实际效果，主要测试系统的准确性、响应时间以及用户体验。
+
+\subsection{测试方法}
+我们采用黑盒测试方法，重点测试系统在实际使用中的表现。通过模拟用户的查询和生成操作，评估系统的性能和准确度。
+
+\section{结论}
+本文设计并实现了一个基于RAG的课程知识库系统。实验结果表明，该系统能够显著提高教学内容的生成质量和用户体验。未来可以进一步优化系统的检索算法和生成模型，提升系统的响应速度和准确性。
+
+\section*{致谢}
+感谢导师东方朔老师的悉心指导，感谢实验室同学的帮助与支持。同时，感谢所有参与本研究的人员，他们的建议和反馈对本项目的完成至关重要。
+
+\bibliography{dissertation.bib}
+\end{document}
