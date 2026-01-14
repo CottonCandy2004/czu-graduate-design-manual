@@ -33,7 +33,6 @@
 \RequirePackage{xcolor}     % 颜色扩展（驱动无关）
 \RequirePackage{tikz}       % 绘制 PostScript 与 PDF 图形
 \RequirePackage{xspace}     % 定义“不吞空格”的命令
-\RequirePackage{microtype}  % 版式精修（追求完美）
 
 \RequirePackage{geometry}   % 设置页面尺寸
 \RequirePackage{titlesec}   % 章节标题格式选择
@@ -116,9 +115,11 @@
 
 % 新增：设置正文整体格式：使用小四号宋体（12pt），固定行距20pt，首行缩进2em；字间距加宽0.2磅
 \setlength{\parindent}{2em}
-\RequirePackage{microtype} % 如果没有在前面加载过这个包添加此行
-\microtypesetup{tracking=true}
-% \microtypesetup{tracking=true}
+\ifPDFTeX
+    \microtypesetup{tracking=true}
+\else
+    \microtypesetup{tracking=false}
+\fi
 % \SetTracking{encoding=*}{20} % 正值表示增加字间距，20表示0.2磅，因为单位是0.01em
 \renewcommand{\normalsize}{\songti\fontsize{12pt}{20pt}\selectfont}
 
