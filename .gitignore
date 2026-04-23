@@ -1,0 +1,8 @@
+*.bbl
+*.synctex.gz
+*.aux
+*.blg
+*.out
+*.toc
+*.log
+*.pdf
